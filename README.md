@@ -1,18 +1,229 @@
- # Decentralized Clinic App
+# MediBridge - Modern Healthcare Management Platform
 
-## Overview
-The Decentralized Clinic App is a Web3 platform designed to connect patients and doctors while ensuring privacy, security, and transparency through the power of blockchain technology. The app offers decentralized identity management, secure and immutable prescriptions, AI-powered doctor searches, and more, all facilitated using our custom **HTK token**. The goal is to revolutionize the healthcare space by offering trustless, transparent interactions between patients and healthcare professionals.
+## 🏥 Problem Statement
 
-- `Traditional healthcare systems` have long been plagued by a variety of critical issues, which not only hinder the efficiency of the system but also compromise the security and accessibility of patient care. Some of these challenges include:
+Healthcare systems worldwide face significant challenges in providing efficient, accessible, and user-friendly medical services. Key issues include:
 
-- `Data Privacy Concerns`: Centralized medical records are vulnerable to data breaches, identity theft, and unauthorized access. Patients often have little control over who accesses their sensitive health information.
+### Current Healthcare Challenges
+- **Fragmented Patient Experience**: Patients struggle with disconnected healthcare services, making it difficult to manage appointments, prescriptions, and medical records in one place
+- **Limited Digital Access**: Many healthcare systems lack modern digital interfaces, forcing patients to rely on phone calls and physical visits for basic tasks
+- **Poor Communication**: Lack of real-time communication channels between patients and healthcare providers leads to delayed responses and missed opportunities for care
+- **Location Barriers**: Patients often struggle to find nearby healthcare providers and get directions to medical facilities
+- **Information Gap**: Limited access to reliable medical information and guidance outside of formal consultations
 
-- `Centralization of Patient Records`: Healthcare providers maintain fragmented and siloed records, making it difficult for patients to access their medical history across different providers or regions. This leads to inefficiencies, errors, and delays in treatment.
+## 💡 Our Solution
 
-- `High Transaction Fees`: Traditional healthcare systems often involve intermediaries such as insurance companies, leading to increased administrative costs and high transaction fees. This makes healthcare less affordable and accessible, particularly in regions with limited resources.
+MediBridge addresses these challenges by providing a comprehensive digital healthcare platform that connects patients and doctors through modern technology.
 
-- `Limited Accessibility:` In certain parts of the world, especially in remote areas, access to healthcare services is limited due to geographic, economic, and infrastructural constraints. Patients in these areas may face difficulties in obtaining timely care.
-Our solution seeks to address these pressing issues by leveraging blockchain technology and machine learning (ML) to create a more secure, efficient, and accessible healthcare experience. The key benefits of our system include:
+### Key Benefits
+- **Unified Healthcare Hub**: Single platform for managing all healthcare needs - appointments, prescriptions, communication, and medical records
+- **Seamless Digital Experience**: Modern, intuitive web interface accessible from any device with secure Google authentication
+- **Instant Medical Support**: AI-powered chatbot provides 24/7 medical guidance and answers to common health questions
+- **Location-Aware Services**: Integrated geolocation and mapping services help patients find and navigate to healthcare providers
+- **Real-time Communication**: Direct communication channels between patients and doctors for better care coordination
+
+## 🎯 Target Audience
+
+### Primary Users
+- **Patients**: Individuals seeking convenient, digital-first healthcare management
+- **Healthcare Providers**: Doctors and medical professionals looking to streamline patient management
+- **Tech-Savvy Users**: People comfortable with modern web applications and digital healthcare solutions
+- **Urban Population**: City dwellers who value efficient, location-aware services
+
+### Use Cases
+- **Busy Professionals**: Managing healthcare alongside demanding work schedules
+- **Chronic Care Patients**: Needing regular monitoring and prescription management
+- **Digital Natives**: Younger demographics expecting modern, app-like experiences
+- **Healthcare Seekers**: Anyone looking for accessible medical information and services
+
+## 🚀 Core Features
+
+### 🔐 Secure Authentication
+- **Google OAuth Integration**: One-click login with Google accounts
+- **Session Management**: Persistent, secure user sessions
+- **Role-Based Access**: Separate interfaces for patients and healthcare providers
+
+### 👨‍⚕️ Dynamic Patient Dashboard
+- **Personalized Welcome**: Session-based user greetings and customized experience
+- **Appointment Overview**: View upcoming appointments with doctor details and locations
+- **Prescription Tracking**: Digital prescription management and history
+- **AI Health Assistant**: 24/7 chatbot for medical questions and guidance
+- **Location Services**: Find nearby doctors and get turn-by-turn directions
+
+### 🏥 Doctor Management Interface
+- **Patient Portfolio**: Comprehensive patient list with filtering capabilities
+- **Analytics Dashboard**: Statistics on appointments, patient volume, and practice metrics
+- **Appointment Scheduling**: Efficient appointment management system
+- **Prescription Tools**: Digital prescription creation and management
+- **Quick Actions**: Streamlined workflow for common medical tasks
+
+### 🤖 AI-Powered Medical Assistant
+- **Intelligent Chatbot**: AI-driven responses to medical queries
+- **Symptom Guidance**: Basic symptom assessment and recommendations
+- **Health Information**: Access to reliable medical information and resources
+- **24/7 Availability**: Round-the-clock medical guidance and support
+
+### 📍 Location & Navigation Services
+- **Geolocation Integration**: Automatic user location detection
+- **Google Maps Integration**: Seamless directions to healthcare providers
+- **Provider Discovery**: Find nearby doctors and medical facilities
+- **Distance Calculation**: Real-time distance and travel time estimates
+
+## 🛠️ Technology Stack
+
+### Frontend
+- **Next.js 14**: Modern React framework with App Router
+- **TypeScript**: Type-safe development
+- **Tailwind CSS**: Utility-first styling framework
+- **NextAuth.js**: Secure authentication with Google OAuth
+
+### Backend
+- **Next.js API Routes**: Server-side API endpoints
+- **Prisma ORM**: Database management and queries
+- **PostgreSQL**: Robust relational database
+- **Session Management**: Secure user session handling
+
+### External Services
+- **Google OAuth**: User authentication
+- **Google Maps API**: Location and navigation services
+- **Geolocation API**: Browser-based location detection
+- **AI Chat Services**: Intelligent medical assistance
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+- Google Cloud Console account
+
+### Installation
+
+1. **Clone Repository**
+   ```bash
+   git clone https://github.com/atulraj2912/MediBridge.git
+   cd MediBridge
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Setup**
+   Create `.env.local`:
+   ```env
+   NEXT_PUBLIC_APP_URL=http://localhost:3000
+   NEXTAUTH_URL=http://localhost:3000
+   NEXTAUTH_SECRET=your-secret-key
+   
+   GOOGLE_CLIENT_ID=your-google-client-id
+   GOOGLE_CLIENT_SECRET=your-google-client-secret
+   
+   DATABASE_URL=your-database-url
+   ```
+
+4. **Database Setup**
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
+
+5. **Start Development**
+   ```bash
+   npm run dev
+   ```
+
+Visit `http://localhost:3000` to access the application.
+
+## 📱 User Experience
+
+### For Patients
+1. **Sign In**: Quick Google OAuth login
+2. **Dashboard**: Personalized health management hub
+3. **Find Care**: Discover nearby healthcare providers
+4. **Get Directions**: Navigate to appointments with integrated maps
+5. **Ask Questions**: Use AI chatbot for instant medical guidance
+6. **Manage Health**: Track appointments and prescriptions
+
+### For Healthcare Providers
+1. **Professional Login**: Secure access to provider dashboard
+2. **Manage Patients**: Comprehensive patient management tools
+3. **Schedule Appointments**: Efficient appointment booking system
+4. **Issue Prescriptions**: Digital prescription management
+5. **View Analytics**: Practice statistics and insights
+
+## 🔧 Development
+
+### Project Structure
+```
+src/
+├── app/
+│   ├── (dashboard)/          # Protected dashboard routes
+│   ├── api/                  # Backend API endpoints
+│   └── login/               # Authentication pages
+├── components/              # Reusable UI components
+├── lib/                    # Utility functions
+└── types/                  # TypeScript definitions
+```
+
+### Available Scripts
+```bash
+npm run dev        # Development server
+npm run build      # Production build
+npm run start      # Production server
+npm run lint       # Code linting
+```
+
+## 🌟 Current Status
+
+### ✅ Completed Features
+- [x] Google OAuth authentication
+- [x] Dynamic patient dashboard
+- [x] Dynamic doctor dashboard  
+- [x] AI medical chatbot integration
+- [x] Location services & mapping
+- [x] Session management
+- [x] API infrastructure
+
+### 🔄 In Development
+- [ ] Complete database integration
+- [ ] Advanced appointment booking
+- [ ] Payment processing
+- [ ] Mobile responsiveness enhancements
+
+### 🎯 Roadmap
+- [ ] Telemedicine video calls
+- [ ] Mobile application
+- [ ] Advanced AI diagnostics
+- [ ] Multi-language support
+- [ ] Healthcare provider network expansion
+
+## 🤝 Contributing
+
+We welcome contributions! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE.md) for details.
+
+## 🔗 Links
+
+- **Repository**: [GitHub](https://github.com/atulraj2912/MediBridge)
+- **Live Demo**: [MediBridge Platform](https://veil-app.vercel.app/)
+- **Issues**: [GitHub Issues](https://github.com/atulraj2912/MediBridge/issues)
+
+## 📞 Support
+
+**Maintainer**: [@atulraj2912](https://github.com/atulraj2912)  
+**Email**: atulraj2912@gmail.com
+
+---
+
+**Building the future of digital healthcare - one patient at a time** 🏥✨
 
 - `Fully Anonymous Patient-Doctor Interactions`: Through the use of blockchain, patients can interact with healthcare providers without revealing their identities. This ensures privacy, reducing the risks of data breaches and identity theft while maintaining the integrity of medical consultations.
 
@@ -54,154 +265,282 @@ Doctors can issue **immutable prescriptions** stored on the blockchain, preventi
 ### 4. **AI-Driven Search**
 The app integrates **AI-driven search** capabilities, allowing patients to find doctors based on their specific needs and health concerns through text-based queries. The **GenAI** integration helps patients gain insights into diseases and symptoms, improving the overall healthcare experience.
 
-## Technical Architecture
-
-### **Backend**
-- **Blockchain**: Ethereum, using smart contracts for identity management, appointment scheduling, and token transactions.
-- **Smart Contracts**: To facilitate the issuance of the **HTK token**, manage appointments, and handle prescription records.
-- **Database**: PostgreSQL for user metadata and MongoDB for non-sensitive information.
-- **AI Integration**: GenAI for disease insights and AI-powered doctor recommendations.
+## 🛠️ Technology Stack
 
 ### **Frontend**
-- **Framework**: React.js integrated with **Web3.js** for blockchain interactions, providing a smooth user experience for both patients and doctors.
-- **UI**: A modern and responsive user interface designed for intuitive navigation.
+- **Framework**: Next.js 14 with App Router
+- **Authentication**: NextAuth.js with Google OAuth provider
+- **Styling**: Tailwind CSS with custom components
+- **State Management**: React hooks (useState, useEffect, useSession)
+- **UI Components**: Custom component library with shadcn/ui
+- **Real-time Features**: Integrated chat functionality with AI assistance
 
-### **Security and Verification**
-- **Auth0**: Used for **secure authentication** and user login, ensuring that only verified users can interact with the app.
-- **Data Encryption**: All sensitive data shared between users and the blockchain is encrypted to ensure security and privacy.
+### **Backend & APIs**
+- **API Routes**: Next.js API routes for server-side logic
+- **Database**: PostgreSQL with Prisma ORM
+- **Session Management**: NextAuth.js session handling
+- **External APIs**: 
+  - Google Maps API for directions
+  - Geolocation API for user positioning
+  - AI services for chatbot functionality
 
-## Challenges We Ran Into
-- **Scalability**: Initially, we faced challenges with **blockchain transaction speeds** and high **gas fees** on Ethereum. We overcame this by optimizing smart contracts and exploring layer 2 solutions.
-- **Data Privacy Compliance**: Maintaining **compliance with healthcare data privacy regulations** while ensuring the decentralized nature of the app was a significant challenge, but we addressed this through anonymization and consent management protocols.
-- **AI Integration**: **AI model accuracy** was a critical factor in providing reliable health information. Ensuring real-time AI recommendations for both patients and doctors was a complex problem, but we utilized continuous learning to improve the model.
+### **Development & Deployment**
+- **Version Control**: Git with GitHub repository
+- **Package Manager**: npm with dependency management
+- **Development Server**: Next.js development server
+- **Environment**: Configurable environment variables
 
-## Why Choose Our Platform?
-- **Decentralized Identity Management**: Full control over personal data and interactions, with no reliance on centralized entities.
-- **Immutable and Transparent Records**: Blockchain guarantees that all medical records and prescriptions are tamper-proof, promoting trust in the healthcare system.
-- **Tokenized Payments**: Efficient, low-cost, and transparent payments through **HTK tokens**, providing a seamless experience for both patients and doctors.
-- **AI-Enhanced Healthcare**: The integration of **AI** for doctor recommendations and disease insights offers personalized and accessible healthcare information.
+### **Security & Authentication**
+- **OAuth 2.0**: Google OAuth integration
+- **Session Security**: Secure session management with NextAuth.js
+- **API Protection**: Protected routes with authentication middleware
+- **Environment Security**: Secure handling of API keys and secrets
+
+## 📁 Project Structure
+
+```
+MediBridge/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/                 # Authentication pages
+│   │   ├── (dashboard)/            # Dynamic dashboard pages
+│   │   │   └── dashboard/
+│   │   │       ├── (patient)/      # Patient dashboard
+│   │   │       └── doctor/         # Doctor dashboard
+│   │   ├── api/                    # API routes
+│   │   │   ├── auth/              # NextAuth.js configuration
+│   │   │   ├── appointments/       # Appointment management
+│   │   │   ├── prescriptions/      # Prescription APIs
+│   │   │   └── patients/          # Patient data APIs
+│   │   └── login/                  # Login page
+│   ├── components/                 # Reusable components
+│   │   ├── ui/                    # UI components
+│   │   ├── chatbot.tsx            # AI chatbot component
+│   │   └── shared/                # Shared components
+│   ├── lib/                       # Utility functions
+│   ├── hooks/                     # Custom React hooks
+│   └── types/                     # TypeScript type definitions
+├── prisma/                        # Database schema
+├── public/                        # Static assets
+├── .env.example                   # Environment variables template
+├── next.config.mjs               # Next.js configuration
+├── tailwind.config.js            # Tailwind CSS configuration
+└── package.json                  # Project dependencies
+```
+
+## 🎯 Usage Guide
+
+### For Patients
+1. **Login**: Use Google OAuth to securely log into the platform
+2. **Dashboard Access**: View personalized patient dashboard with:
+   - Upcoming appointments with location details
+   - Medical history and prescriptions
+   - AI chatbot for medical queries
+3. **Location Services**: 
+   - Allow location access for nearby doctor recommendations
+   - Get directions to your doctor's office
+4. **AI Assistance**: Use the integrated chatbot for:
+   - Symptom checking
+   - General medical information
+   - Appointment-related queries
+
+### For Doctors
+1. **Authentication**: Secure login with role-based access
+2. **Patient Management**: 
+   - View patient lists and medical histories
+   - Manage appointments and schedules
+3. **Prescription Management**: 
+   - Create and manage digital prescriptions
+   - View patient medication histories
+4. **Analytics**: Access dashboard statistics and insights
+
+## 🔧 Development
+
+### Available Scripts
+```bash
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Run linting
+npm run lint
+
+# Database operations
+npx prisma generate    # Generate Prisma client
+npx prisma db push     # Push schema changes
+npx prisma studio      # Open Prisma Studio
+```
+
+### Adding New Features
+1. **API Routes**: Add new endpoints in `src/app/api/`
+2. **Components**: Create reusable components in `src/components/`
+3. **Pages**: Add new pages following the App Router structure
+4. **Database**: Update schema in `prisma/schema.prisma`
+
+## 🔐 Security Features
+- **Authentication**: Secure OAuth 2.0 with Google
+- **Session Management**: Server-side session handling
+- **API Protection**: Protected routes with authentication middleware
+- **Data Validation**: Input validation and sanitization
+- **Environment Security**: Secure handling of sensitive configuration
 
 
-# **Project Setup**
+## 🚦 Getting Started
 
- **PostgreSQL** and **MongoDB** databases. The services are managed using **Docker** and **Docker Compose**.
+### Prerequisites
+- **Node.js** (v18.0.0 or higher)
+- **npm** or **yarn** package manager
+- **Git** for version control
+- **Google Cloud Console** account for OAuth setup
 
-## **Prerequisites**
-Before starting, ensure that you have the following installed:
+### Installation
 
-- **Docker** (Follow the installation steps below if Docker is not installed on your system)
-- **Docker Compose** (Comes with Docker Desktop for Windows/Mac. If you're on Linux, you may need to install it separately.)
-
-### **Installing Docker**
-
-#### **On macOS**
-1. **Download Docker for Mac**:
-   - Go to [Docker Desktop for Mac](https://www.docker.com/products/docker-desktop) and download the `.dmg` file.
-   - Once downloaded, open the `.dmg` file and drag the Docker icon to the Applications folder.
-2. **Install Docker**:
-   - Open Docker from your Applications folder.
-3. **Verify Installation**:
-   - Open your terminal and run:
-     ```bash
-     docker --version
-     ```
-   - This will show the installed version of Docker.
-
-#### **On Windows**
-1. **Download Docker for Windows**:
-   - Go to [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop) and download the installer.
-2. **Install Docker**:
-   - Run the installer and follow the on-screen instructions.
-   - You may need to enable WSL 2 during installation.
-3. **Verify Installation**:
-   - Open PowerShell or Command Prompt and run:
-     ```bash
-     docker --version
-     ```
-
-#### **On Linux (Ubuntu/Debian)**
-1. **Install Docker**:
-   - Open your terminal and run:
-     ```bash
-     sudo apt update
-     sudo apt install docker.io
-     ```
-2. **Enable Docker**:
+1. **Clone the Repository**
    ```bash
-   sudo systemctl enable --now docker
+   git clone https://github.com/atulraj2912/MediBridge.git
+   cd MediBridge
    ```
 
-**Running the Services**
-```bash
-docker-compose up -d
-docker ps
-```
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Setup**
+   Create a `.env.local` file in the root directory:
+   ```env
+   # -----------------------------------------------------------------------------
+   # App Configuration
+   # -----------------------------------------------------------------------------
+   NEXT_PUBLIC_APP_URL="http://localhost:3000"
+
+   # -----------------------------------------------------------------------------
+   # Authentication (NextAuth.js)
+   # -----------------------------------------------------------------------------
+   NEXTAUTH_URL="http://localhost:3000"
+   NEXTAUTH_SECRET="your-nextauth-secret-key"
+
+   # -----------------------------------------------------------------------------
+   # Google OAuth
+   # -----------------------------------------------------------------------------
+   GOOGLE_CLIENT_ID="your-google-client-id"
+   GOOGLE_CLIENT_SECRET="your-google-client-secret"
+
+   # -----------------------------------------------------------------------------
+   # Database
+   # -----------------------------------------------------------------------------
+   DATABASE_URL="your-database-connection-string"
+   
+   # -----------------------------------------------------------------------------
+   # Optional: Additional APIs
+   # -----------------------------------------------------------------------------
+   GOOGLE_MAPS_API_KEY="your-google-maps-api-key"
+   ```
+
+4. **Database Setup**
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
+
+5. **Start Development Server**
+   ```bash
+   npm run dev
+   ```
+
+   The application will be available at `http://localhost:3000`
+
+### Google OAuth Setup
+
+1. **Create Google Cloud Project**
+   - Visit [Google Cloud Console](https://console.cloud.google.com/)
+   - Create a new project or select an existing one
+
+2. **Enable Google+ API**
+   - Navigate to APIs & Services > Library
+   - Search for "Google+ API" and enable it
+
+3. **Create OAuth Credentials**
+   - Go to APIs & Services > Credentials
+   - Click "Create Credentials" > "OAuth client ID"
+   - Configure the OAuth consent screen
+   - Set authorized redirect URIs to `http://localhost:3000/api/auth/callback/google`
+
+4. **Update Environment Variables**
+   - Copy the Client ID and Client Secret to your `.env.local` file
+
+## 🚧 Current Development Status
+
+### ✅ Completed Features
+- [x] **Google OAuth Authentication** - Secure login system
+- [x] **Dynamic Patient Dashboard** - Session-based personalized experience
+- [x] **Dynamic Doctor Dashboard** - Role-based access and management
+- [x] **AI Medical Chatbot** - Integrated medical assistance
+- [x] **Location Services** - Geolocation and Google Maps directions
+- [x] **API Infrastructure** - RESTful APIs for data management
+- [x] **Session Management** - Persistent user authentication
+
+### 🔄 In Progress
+- [ ] **Database Integration** - Full database implementation with Prisma
+- [ ] **Appointment Booking** - Complete booking system
+- [ ] **Payment Processing** - Secure payment integration
+- [ ] **Mobile Responsiveness** - Enhanced mobile experience
+
+### 🎯 Future Roadmap
+- [ ] **Telemedicine** - Video consultation features
+- [ ] **Blockchain Integration** - Web3 and smart contract implementation
+- [ ] **Advanced AI** - Enhanced medical AI capabilities
+- [ ] **Multi-language Support** - Internationalization
+- [ ] **Advanced Analytics** - Comprehensive reporting dashboard
+
+## 🤝 Contributing
+
+We welcome contributions to MediBridge! Here's how you can help:
+
+### Development Setup
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Make your changes and test thoroughly
+4. Commit your changes: `git commit -m 'Add amazing feature'`
+5. Push to the branch: `git push origin feature/amazing-feature`
+6. Open a Pull Request
+
+### Contribution Guidelines
+- Follow the existing code style and conventions
+- Write clear, concise commit messages
+- Add tests for new features
+- Update documentation as needed
+- Ensure all tests pass before submitting
 
 
-**Setup the env file in correspondence to the env.example file**
-
-```bash
-# -----------------------------------------------------------------------------
-# App
-# -----------------------------------------------------------------------------
-NEXT_PUBLIC_APP_URL="http://localhost:3000"
-
-# -----------------------------------------------------------------------------
-# Authentication (NextAuth.js)
-# -----------------------------------------------------------------------------
-NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET=""
-
-# -----------------------------------------------------------------------------
-# Database (MySQL - PlanetScale)
-# -----------------------------------------------------------------------------
-DATABASE_URL=""
-MONGODB_URI=""
-
-GOOGLE_CLIENT_ID=""
-GOOGLE_CLIENT_SECRET=""
-
-# -----------------------------------------------------------------------------
-# Blockchain (Contract Addresses)
-# -----------------------------------------------------------------------------
-NEXT_PUBLIC_TOKEN_ADDRESS=""
-NEXT_PUBLIC_CONTRACT_ADDRESS=""
-```
 
 
-## Roadmap
-### **Next 6 Months**
-- Complete smart contract deployment and refine tokenomics for better user interaction.
-- Expand beta testing to include more doctors and patients.
-- Implement AI-driven disease insights and recommendation features.
-  
-### **Beyond 6 Months**
-- Expand to additional regions and healthcare providers.
-- Integrate telemedicine features for remote consultations.
-- Introduce **more AI-powered analytics** to predict and diagnose healthcare conditions.
 
-## Go to Market Strategy
-- **Partnerships**: Collaborate with blockchain-based healthcare platforms to enhance interoperability and build credibility.
-- **Community Building**: Leverage **social media** and **influencers** in the Web3 and healthcare spaces to spread awareness.
-- **Token Incentives**: Offer **HTK token rewards** for early adopters and users who contribute to building the platform's ecosystem.
+## 👥 Team
 
-## Competitor Analysis
-While there are other blockchain-based healthcare platforms, such as **Healthereum**, **Solve.Care**, and **Medicalchain**, our platform stands out by offering a fully decentralized ecosystem that focuses on **anonymity** and **user control**. By using **AI for doctor search** and **disease insights**, and providing a **tokenized payment** system, our app brings innovative features to the Web3 healthcare space.
+**Project Maintainer**: [@atulraj2912](https://github.com/atulraj2912)
 
-## License
-Distributed under the MIT License. See `LICENSE` for more information.
+## 📞 Support & Contact
 
+For support, questions, or collaboration:
+- **GitHub Issues**: [Create an issue](https://github.com/atulraj2912/MediBridge/issues)
+- **Email**: atulraj2912@gmail.com
+- **Project Repository**: https://github.com/atulraj2912/MediBridge
 
-## **Important Links**
+## 🙏 Acknowledgments
 
-- **[Live Deployment Link](https://veil-app.vercel.app/)**  
-  Visit the live version of the website deployed on Vercel.
+- **NextAuth.js** - For robust authentication solutions
+- **Google Cloud Platform** - For OAuth and mapping services
+- **Vercel** - For deployment and hosting
+- **Tailwind CSS** - For modern UI styling
+- **Prisma** - For database management
+- **React & Next.js Community** - For excellent documentation and support
 
+---
 
-## Contact
-For support or inquiries, please contact us at [](rohansen856@gmail.com).
-
-## Acknowledgements
-- **Auth0**: For secure authentication solutions.
-- **GenAI**: For providing AI-driven healthcare insights.
-- **Ethereum**: For the underlying blockchain technology that powers the platform.
+**Built with ❤️ for better healthcare accessibility and user experience**
