@@ -18,8 +18,8 @@ import {
   Zap,
 } from "lucide-react"
 
-import { db } from "@/lib/db"
-import { getCurrentUser } from "@/lib/session"
+// import { db } from "@/lib/db"
+// import { getCurrentUser } from "@/lib/session"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -51,8 +51,8 @@ const doctorData = {
   chronicDiseases: ["Hypertension", "Diabetes"],
   emergencyContact: "+1 (555) 123-4567",
   blockId: "0x12345678901234567890",
-  balance: 500,
-}
+  balance: 500
+};
 
 // Mock connected doctors data
 const connectedDoctors = [
@@ -96,36 +96,29 @@ const doctorBenefits = [
   },
 ]
 
-export default function DoctorProfile() {
-  const [appointments, setAppointments] = useState<any[]>([])
-  const [prescriptions, setPrescriptions] = useState<any[]>([])
+  // Demo mode: use mock data only
+  const [appointments] = useState([
+    {
+      id: 1,
+      startTime: new Date("2023-06-10T10:00:00"),
+      status: "CONFIRMED",
+    },
+    { id: 2, startTime: new Date("2023-06-15T14:30:00"), status: "PENDING" },
+  ])
+  const [prescriptions] = useState([
+    {
+      id: "presc1",
+      issueDate: new Date("2023-06-01"),
+      validTill: new Date("2023-07-01"),
+    },
+    {
+      id: "presc2",
+      issueDate: new Date("2023-05-15"),
+      validTill: new Date("2023-06-15"),
+    },
+  ])
   const [balance, setBalance] = useState(100)
   const [topUpAmount, setTopUpAmount] = useState("")
-
-  useEffect(() => {
-    // Fetch appointments and prescriptions
-    // This is a mock implementation. Replace with actual API calls.
-    setAppointments([
-      {
-        id: 1,
-        startTime: new Date("2023-06-10T10:00:00"),
-        status: "CONFIRMED",
-      },
-      { id: 2, startTime: new Date("2023-06-15T14:30:00"), status: "PENDING" },
-    ])
-    setPrescriptions([
-      {
-        id: "presc1",
-        issueDate: new Date("2023-06-01"),
-        validTill: new Date("2023-07-01"),
-      },
-      {
-        id: "presc2",
-        issueDate: new Date("2023-05-15"),
-        validTill: new Date("2023-06-15"),
-      },
-    ])
-  }, [])
 
   const handleTopUp = () => {
     const amount = parseFloat(topUpAmount)

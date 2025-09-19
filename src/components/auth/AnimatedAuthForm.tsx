@@ -32,7 +32,7 @@ export default function AnimatedAuthForm() {
           <h2>Login as</h2>
           <div>
             <button onClick={() => {
-              router.push("/dashboard/dashboard/(patient)");
+              router.push("/dashboard/dashboard/patient");
             }}>Patient</button>
             <button onClick={() => {
               router.push("/dashboard/dashboard/doctor");
